@@ -1,5 +1,6 @@
-region         = "${{values.region_var}}"
-profile        = "${{values.organization_var}}-${{values.environment_var}}"
-key            = "${{values.environment_var}}-inception.tfstate"
-bucket         = "${{values.organization_var}}-${{values.environment_var}}-site-inception-tfstate"
-dynamodb_table = "${{values.organization_var}}_${{values.environment_var}}_site_inception_tfstatelock"
+bucket       = "${{values.organization_var}}-${{values.environment_var}}-site-inception-tfstate"
+encrypt      = true
+key          = "${{values.environment_var}}-site-inception.tfstate"
+region       = "${{values.region_var}}"
+profile      = "${{values.organization_var}}-${{values.environment_var}}"
+use_lockfile = true

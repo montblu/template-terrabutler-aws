@@ -23,4 +23,8 @@ locals {
     "${var.provider_region}c"
   ]
 
+  encrypted_secrets = merge(
+      var.global_encrypted_secrets,
+      var.site_encrypted_secrets
+  )
 }

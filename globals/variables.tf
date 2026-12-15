@@ -18,6 +18,14 @@ variable "domain" {
   type = string
 }
 
+variable "global_encrypted_secrets" {
+  type = string
+}
+
+variable "site_encrypted_secrets" {
+  type = string
+}
+
 variable "subnets_public_vpc" {
   type        = list(string)
   description = "The list of public subnets for the VPC"

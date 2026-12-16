@@ -2,13 +2,7 @@ locals {
 
   domain_tld = split(".", var.domain)[1]
 
-  resource_name_prefix = join(
-    "-",
-    [
-      var.organization,
-      var.environment
-    ],
-  )
+  resource_name_prefix = "${var.organization}-${var.environment}"
 
   aws_default_tags = {
     ManagedByTerraform = "yes"

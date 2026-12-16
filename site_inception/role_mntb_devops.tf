@@ -30,9 +30,3 @@ resource "aws_iam_role_policy_attachment" "mntb_policy" {
   role       = aws_iam_role.mntb.name
   policy_arn = aws_iam_policy.mntb.arn
 }
-
-# DynamoDB Full Access
-resource "aws_iam_role_policy_attachment" "mntb_dynamodb" {
-  role       = aws_iam_role.mntb.name
-  policy_arn = "arn:aws:iam::aws:policy/AmazonDynamoDBFullAccess"
-}

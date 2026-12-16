@@ -11,3 +11,16 @@ data "aws_iam_policy_document" "kms_secrets" {
     resources = ["*"]
   }
 }
+
+data "aws_iam_policy_document" "ops_assume_role" {
+  statement {
+    actions = ["sts:AssumeRole"]
+    principals {
+      type = "AWS"
+      identifiers = [
+        # StageA account
+        "arn:aws:iam::101998516976:root"
+      ]
+    }
+  }
+}

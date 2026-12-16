@@ -8,21 +8,11 @@ resource "aws_iam_policy" "mntb" {
 # Role to MontBlu users
 resource "aws_iam_role" "mntb" {
   name               = "${local.resource_name_prefix}-devops-mntb"
-  assume_role_policy = <<EOF
-{
-  "Version": "2012-10-17",
-  "Statement": [
-    {
-      "Effect": "Allow",
-      "Principal": {
-        "AWS": "arn:aws:iam::101998516976:root"
-      },
-      "Action": "sts:AssumeRole",
-      "Condition": {}
-    }
-  ]
-}
-EOF
+  assume_role_policy = data.aws_iam_policy_document.ops_assume_role
+  description        = "Managed by Terraform"
+  tags = {
+    ManagedByTerraform = "true"
+  }
 }
 
 # Required Permissions

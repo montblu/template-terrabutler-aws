@@ -1,5 +1,7 @@
 data "aws_caller_identity" "current" {}
 
+data "aws_region" "current" {}
+
 data "aws_kms_secrets" "all" {
   count = length(local.encrypted_secrets) > 0 ? 1 : 0
 

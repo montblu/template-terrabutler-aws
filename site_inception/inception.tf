@@ -8,5 +8,5 @@ module "backends" {
   name        = each.key
   name_prefix = local.resource_name_prefix
   profile     = var.provider_profile
-  region      = var.provider_region
+  region      = data.aws_region.current.id
 }

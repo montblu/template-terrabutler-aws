@@ -19,7 +19,7 @@ resource "aws_kms_key" "secrets" {
       "Effect": "Allow",
       "Principal": {
         "AWS": [
-          "arn:aws:iam::${data.aws_caller_identity.current.account_id}:root"
+          "arn:aws:iam::${data.aws_caller_identity.current.id}:root"
         ]
       },
       "Action": "kms:*",

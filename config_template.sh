@@ -17,16 +17,17 @@ while getopts d:e:o:r: flag; do
     esac
 done
 # Rename configs/backends/*.tfvars
-mv configs/backends/organization-env-inception.tfvars configs/backends/"$organization"-"$env"-inception.tfvars
+mv configs/backends/\${{values.organization_var}}-\${{values.environment_var}}-inception.tfvars configs/backends/"$organization"-"$env"-inception.tfvars
 # Rename configs/variables/*.tfvars
-mv configs/variables/organization-env-inception.tfvars configs/variables/"$organization"-"$env"-inception.tfvars
-mv configs/variables/organization-env.tfvars configs/variables/"$organization"-"$env".tfvars
+mv configs/variables/\${{values.organization_var}}-\${{values.environment_var}}-inception.tfvars configs/variables/"$organization"-"$env"-inception.tfvars
+mv configs/variables/\${{values.organization_var}}-\${{values.environment_var}}.tfvars configs/variables/"$organization"-"$env".tfvars
 
 # Replace strings with the variables
-find configs/ -type f -exec sed -i "s/${{values.region_var}}/$region/" {} +
-find configs/ -type f -exec sed -i "s/${{values.domain_var}}/$domain/" {} +
-find configs/ -type f -exec sed -i "s/${{values.environment_var}}/$env/" {} +
-find configs/ -type f -exec sed -i "s/${{values.organization_var}}/$organization/" {} +
+find configs/ -type f -exec sed -i "s/\${{values.region_var}}/$region/" {} +
+find configs/ -type f -exec sed -i "s/\${{values.domain_var}}/$domain/" {} +
+find configs/ -type f -exec sed -i "s/\${{values.environment_var}}/$env/" {} +
+find configs/ -type f -exec sed -i "s/\${{values.organization_var}}/$organization/" {} +
+sed -i "s/values.organization_var/$organization/" .mise.toml
 
 echo "Template Configuration replaced!"
 exit

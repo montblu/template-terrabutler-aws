@@ -7,7 +7,6 @@ locals {
   aws_default_tags = {
     ManagedByTerraform = "yes"
     Billing            = var.organization
-    TerraformWorkspace = terraform.workspace
     Environment        = var.environment
   }
 

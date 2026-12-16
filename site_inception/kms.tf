@@ -9,25 +9,7 @@ resource "aws_kms_key" "secrets" {
     ManagedByTerraform = "yes"
   }
 
-  policy = <<EOF
-{
-  "Version": "2012-10-17",
-  "Id": "key-allow-users",
-  "Statement": [
-    {
-      "Sid": "Enable IAM User Permissions",
-      "Effect": "Allow",
-      "Principal": {
-        "AWS": [
-          "arn:aws:iam::${data.aws_caller_identity.current.id}:root"
-        ]
-      },
-      "Action": "kms:*",
-      "Resource": "*"
-    }
-  ]
-}
-EOF
+  policy = data.aws_iam_policy_document.kms_secrets
 }
 
 # Defines the easy access name of the KMS master key

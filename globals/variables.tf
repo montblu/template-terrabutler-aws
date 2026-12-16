@@ -36,6 +36,11 @@ variable "subnets_private_vpc" {
   description = "The list of private subnets for the VPC"
 }
 
+variable "availability_zones_suffixes" {
+  type    = list(string)
+  default = ["a", "b", "c"]
+}
+
 variable "vpc_cidr" {
   type = string
 }

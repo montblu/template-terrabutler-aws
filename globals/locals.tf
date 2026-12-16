@@ -18,9 +18,8 @@ locals {
   }
 
   availability_zones = [
-    "${var.provider_region}a",
-    "${var.provider_region}b",
-    "${var.provider_region}c"
+    for suff in var.availability_zones_suffixes :
+    "${var.provider_region}${suff}"
   ]
 
   encrypted_secrets = merge(

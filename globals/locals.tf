@@ -16,8 +16,8 @@ locals {
   ]
 
   encrypted_secrets = merge(
-      var.global_encrypted_secrets,
-      var.site_encrypted_secrets
+    var.global_encrypted_secrets,
+    var.site_encrypted_secrets
   )
 
   terrabutler_environments = yamldecode(file("../configs/settings.yml")).environments.permanent

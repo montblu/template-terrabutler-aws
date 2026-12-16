@@ -1,0 +1,79 @@
+################################################################################
+# Tasks
+################################################################################
+
+[tasks.help]
+description = "Show available tasks"
+run = "mise tasks"
+
+[task_config]
+includes = ["git::https://github.com/montblu/mise-tasks.git//tasks?ref=v2.1.0"]
+
+
+################################################################################
+# Mise Configs
+# (don't forget to setup autocompletion):
+#    mise completion bash --include-bash-completion-lib > ~/.local/share/bash-completion/completions/mise
+################################################################################
+[settings]
+experimental = true
+
+[plugins]
+krew = "https://github.com/soupglasses/mise-krew.git#de55fccf6f25fad94f4cc1a9d079225889a5248c"
+
+
+################################################################################
+# Tools
+################################################################################
+[tools]
+"packslip:github.com/montblu/terrabutler" = "3.4.0"
+"krew:resource-capacity" = "0.8.0"
+aws = "2.31.18"
+helm = "3.19.0"
+k9s = "0.50.16"
+kubectl = "1.33.5"
+python = "3.14.7"
+terraform = "1.10.5"
+tf-summarize = "0.3.14"
+uv = "0.11.18"
+yq = "4.53.6"                          # required by the shared tf:* tasks
+
+################################################################################
+# Environment
+################################################################################
+[env]
+
+# Organization
+ORG_VAR = {{values.organization_var}}
+
+# Terrabutler ENVs
+TERRABUTLER_ENABLE = "true"
+TERRABUTLER_ROOT = "{{config_root}}"
+TERRABUTLER_ENV = "{{exec(command='if [ -f $TERRABUTLER_ROOT/site_inception/.terraform/environment ]; then cat $TERRABUTLER_ROOT/site_inception/.terraform/environment; else echo; fi ')}}"
+
+# Terraform data dir should be default, but share providers between the sites
+TF_DATA_DIR = ""
+TF_PLUGIN_CACHE_DIR = "{{ env.TERRABUTLER_ROOT }}/.terraform"
+
+# AWS profile file
+AWS_CONFIG_FILE = """
+{{ env.TERRABUTLER_ROOT }}/utils/aws-auth/config-{{ env.ORG_VAR }}-\
+{% if env.IS_MONTBLU_DEVOPS | default(value="no") == "yes" %}\
+devops-mntb\
+{% elif env.IS_NULL | default(value="no") == "yes"  %}\
+NULL\
+{% else %}\
+NULL\
+{% endif %}\
+"""
+AWS_PROFILE = "{{ env.ORG_VAR }}-{{ env.TERRABUTLER_ENV }}"
+
+# Export config to access the K8s cluster
+KUBECONFIG = "{{ env.TERRABUTLER_ROOT }}/configs/kubernetes/{{ env.ORG_VAR }}-{{ env.TERRABUTLER_ENV }}-eks"
+
+# Export personal credentials file
+_.file = ["~/.{{ env.ORG_VAR }}/global"]
+
+[[watch_files]]
+patterns = ["site_inception/.terraform/environment"]
+run = ":"

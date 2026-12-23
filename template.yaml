@@ -2,7 +2,7 @@ apiVersion: scaffolder.backstage.io/v1beta3
 kind: Template
 metadata:
   name: template-terrabutler
-  title: Terrabutler Template for AWS (Update Branch)
+  title: Terrabutler Template for AWS
   description: A terrabutler template for deploy AWS backend based projects
 spec:
   owner: backstage/techdocs-core
@@ -82,7 +82,7 @@ spec:
       name: Fetch Base
       action: fetch:template
       input:
-        url: https://github.com/montblu/template-terrabutler-aws/tree/34-update-template/catalogs/terrabutler-aws-template
+        url: https://github.com/montblu/template-terrabutler-aws/tree/main/catalogs/terrabutler-aws-template
         targetPath: ./catalogs/terrabutler-aws-template/
         values:
           name: ${{ parameters.name }}
@@ -91,7 +91,7 @@ spec:
       name: Fetch Project Files
       action: fetch:template
       input:
-        url: https://github.com/montblu/template-terrabutler-aws/tree/34-update-template/
+        url: https://github.com/montblu/template-terrabutler-aws
         values:
           region_var: ${{ parameters.region_var }}
           organization_var: ${{ parameters.organization_var }}

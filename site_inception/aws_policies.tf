@@ -7,14 +7,14 @@ locals {
     local.development_actions, [
       "iam:*",
       "identitystore:*",
-      "logs:*", 
-      "organizations:*", 
+      "logs:*",
+      "organizations:*",
       "s3:*",
-      "ssm:*", 
+      "ssm:*",
       "sso-directory:*",
       "sso:*",
-      "states:*", 
-      "support:*",  
+      "states:*",
+      "support:*",
   ])))
   montblu_actions = sort(distinct(concat(
     local.lead_development_actions, [

@@ -1,4 +1,7 @@
 provider "aws" {
-  region  = var.provider_region
   profile = var.provider_profile
+
+  default_tags {
+    tags = local.aws_default_tags
+  }
 }

@@ -44,7 +44,7 @@ yq = "4.53.6"                          # required by the shared tf:* tasks
 [env]
 
 # Organization
-ORG_VAR = "values.organization_var"
+ORG_VAR = "${{values.organization_var}}"
 
 # Terrabutler ENVs
 TERRABUTLER_ENABLE = "true"

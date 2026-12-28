@@ -1,5 +1,5 @@
 terraform {
-  required_version = ">= 1"
+  required_version = ">= 1.10"
 
   # comment the following when initially preparing the very first envs
   #backend "s3" {}

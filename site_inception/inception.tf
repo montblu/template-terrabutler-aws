@@ -9,4 +9,7 @@ module "backends" {
   name_prefix = local.resource_name_prefix
   profile     = var.provider_profile
   region      = data.aws_region.current.id
+
+  s3_enable_versioning     = var.enable_versioning
+  s3_disable_force_destroy = var.disable_force_destroy
 }

@@ -19,11 +19,15 @@ variable "domain" {
 }
 
 variable "global_encrypted_secrets" {
-  type = string
+  type        = map(string)
+  description = "Map of global encrypted values"
+  default     = {}
 }
 
 variable "site_encrypted_secrets" {
-  type = string
+  type        = map(string)
+  description = "Map of site specific encrypted values"
+  default     = {}
 }
 
 variable "subnets_public_vpc" {

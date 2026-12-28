@@ -43,6 +43,7 @@ spec:
           title: Name
           type: string
           description: Unique name of the component
+          pattern: "^([a-zA-Z0-9]*)(-[a-zA-Z0-9]+)*$"
           ui:autofocus: true
           ui:options:
             rows: 5
@@ -64,15 +65,38 @@ spec:
         region_var:
           title: Provider Region
           type: string
-          description: The region configuration for the provider. E.g. eu-west-1
+          description: The AWS region of the environment. Only the regions the inception module supports are listed.
+          default: eu-west-1
+          enum:
+            - af-south-1
+            - ap-northeast-1
+            - ap-northeast-2
+            - ap-south-1
+            - ap-southeast-1
+            - ap-southeast-2
+            - ca-central-1
+            - eu-central-1
+            - eu-west-1
+            - eu-west-2
+            - eu-west-3
+            - me-south-1
+            - sa-east-1
+            - us-east-1
+            - us-east-2
+            - us-west-1
+            - us-west-2
         organization_var:
           title: Organization Name
           type: string
-          description: The name used to define your organization
+          description: Short name of the client, used in every resource name (e.g. montblu). Lowercase letters, digits and single hyphens; must start with a letter.
+          pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          maxLength: 10
         environment_var:
           title: Environment
           type: string
-          description: E.g. stage, prod, test
+          description: E.g. stage, prod, test. Lowercase letters, digits and single hyphens; must start with a letter.
+          pattern: "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          maxLength: 20
         domain_var:
           title: Domain
           type: string

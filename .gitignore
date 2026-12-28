@@ -2,4 +2,4 @@
 *.tfstate.backup
 
 # ignore .terraform directories
-*/.terraform/*
+**/.terraform/*

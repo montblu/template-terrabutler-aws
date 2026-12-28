@@ -1,0 +1,11 @@
+[profile mntb]
+sso_start_url  = https://montblu.awsapps.com/start
+sso_region     = eu-west-1
+sso_account_id = 101998516976
+sso_role_name  = CLIENT-Prod
+output         = json
+
+[profile ${{values.organization_var}}-${{values.environment_var}}]
+source_profile = mntb
+role_arn       = arn:aws:iam::ACCOUNT_ID:role/${{values.organization_var}}-${{values.environment_var}}-devops-mntb
+region         = ${{values.region_var}}

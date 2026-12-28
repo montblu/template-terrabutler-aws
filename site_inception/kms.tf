@@ -5,11 +5,7 @@ resource "aws_kms_key" "secrets" {
   deletion_window_in_days = 7
   enable_key_rotation     = "true"
 
-  tags = {
-    ManagedByTerraform = "yes"
-  }
-
-  policy = data.aws_iam_policy_document.kms_secrets
+  policy = data.aws_iam_policy_document.kms_secrets.json
 }
 
 # Defines the easy access name of the KMS master key

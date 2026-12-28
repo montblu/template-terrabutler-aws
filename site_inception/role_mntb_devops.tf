@@ -2,7 +2,7 @@
 resource "aws_iam_policy" "mntb" {
   description = "Managed by Terraform"
   name        = "${local.resource_name_prefix}_devops_mntb"
-  policy      = data.aws_iam_policy_document.ops.json
+  policy      = data.aws_iam_policy_document.all["montblu"].json
 }
 
 # Role to MontBlu users

@@ -1,7 +1,3 @@
-variable "provider_region" {
-  type = string
-}
-
 variable "provider_profile" {
   type = string
 }

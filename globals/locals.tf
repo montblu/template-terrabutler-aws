@@ -12,7 +12,7 @@ locals {
 
   availability_zones = [
     for suff in var.availability_zones_suffixes :
-    "${data.aws_region.current.id}${suff}"
+    "${data.aws_region.current.region}${suff}"
   ]
 
   encrypted_secrets = merge(
